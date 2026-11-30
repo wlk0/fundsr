@@ -26,6 +26,8 @@ store_timeseries("dcam", read_timeseries("DCAM_NAV.csv", date_col = "date"),
                  fund_index_map = c(dcam = "MSCIW-EUR"))
 store_timeseries("cw8", read_timeseries("CW8_NAV.csv", date_col = "date"),
                  fund_index_map = c(cw8 = "MSCIW-EUR"))
+store_timeseries("mwrd", read_timeseries("MWRD_NAV.csv", date_col = "date"),
+                 fund_index_map = c(mwrd = "MSCIW"))
 
 store_timeseries(
     "msciw_usd",
@@ -69,7 +71,7 @@ print_summary <- function(df, cols, title) {
     }
 }
 
-world_funds <- c("iwds", "iwda", "dcam", "wpea", "cw8")
+world_funds <- c("iwds", "iwda", "mwrd", "dcam", "wpea", "cw8")
 sp500_funds <- c("spea", "psp5", "ese")
 
 print_summary(df_gr_2024,  world_funds, "MSCI WORLD — 365d ROLLING CAGR DIFF vs GROSS (since 2024, bps/yr)")
@@ -82,6 +84,7 @@ gg_world <- scale_color_manual(
     labels = c(
         iwds = "IWDS (iShares, swap, USD)",
         iwda = "IWDA (iShares, physical, USD)",
+        mwrd = "MWRD (Amundi Core, physical, USD, 0.12%)",
         dcam = "DCAM (Amundi PEA, EUR)",
         wpea = "WPEA (iShares PEA, EUR)",
         cw8  = "CW8 (Amundi, swap, EUR)"
@@ -89,6 +92,7 @@ gg_world <- scale_color_manual(
     values = c(
         iwds = "#1d4ed8",
         iwda = "#56b4e9",
+        mwrd = "#dc2626",
         dcam = "#a21caf",
         wpea = "#ea8c1e",
         cw8  = "#15803d"

@@ -41,6 +41,7 @@ def download_amundi():
         "LU1681043599": ("cw8", "CW8_NAV.csv"),
         "FR001400U5Q4": ("dcam", "DCAM_NAV.csv"),
         "FR0011871128": ("psp5", "PSP5_NAV.csv"),
+        "IE000BI8OT95": ("mwrd", "MWRD_NAV.csv"),
     }
     url = "https://www.amundietf.fr/mapi/ProductAPI/getProductsData"
     payload = json.dumps({
