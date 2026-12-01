@@ -14,7 +14,7 @@ dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 reset_state()
 fundsr_options(data_dir = data_dir, out_dir = out_dir, verbosity = 0)
 
-pea_funds <- c("sg_liq_pea", "bourso_pea", "am_ser_pea")
+pea_funds <- c("axa_pea", "sg_liq_pea", "bourso_pea", "am_ser_pea")
 cto_funds <- c(
     "sg_mon_e", "am_liq_sel", "sg_mon_p", "am_liq_resp",
     "am_liq_st", "sg_am_isr", "am_govies_e", "am_cash_a2"
@@ -74,11 +74,13 @@ gg_pea <- list(
     scale_color_manual(
         breaks = pea_funds,
         labels = c(
+            axa_pea    = "AXA PEA Regularite C (FR0000447039, 0.23%)",
             sg_liq_pea = "SG Liquidite PEA C (FR0007010657, 0.49%)",
             bourso_pea = "Bourso Liquidite PEA (FR001400XM43, 0.35%)",
             am_ser_pea = "Amundi Serenite PEA P C (FR0011408350, 0.64%)"
         ),
         values = c(
+            axa_pea    = "#1d4ed8",
             sg_liq_pea = "#15803d",
             bourso_pea = "#ea8c1e",
             am_ser_pea = "#dc2626"
@@ -95,12 +97,13 @@ p_pea <- plot_roll_diffs(
 )
 ggsave(file.path(out_dir, "mm_pea_364d_vs_estr.png"), p_pea, width = 10.5, height = 6, dpi = 130)
 
-# Plot 2: All 11 money market funds (CTO + PEA) since Jan 2024
+# Plot 2: All 12 money market funds (CTO + PEA) since Jan 2024
 df_2024 <- rd$cagr %>% filter(date >= as.Date("2024-01-01"))
 gg_all <- list(
     scale_color_manual(
         breaks = all_funds,
         labels = c(
+            axa_pea     = "[PEA] AXA PEA Regularite C (0.23%)",
             sg_liq_pea  = "[PEA] SG Liquidite PEA C (0.49%)",
             bourso_pea  = "[PEA] Bourso Liquidite PEA (0.35%)",
             am_ser_pea  = "[PEA] Amundi Serenite PEA P C (0.64%)",
@@ -114,6 +117,7 @@ gg_all <- list(
             am_cash_a2  = "Amundi Fds Cash EUR A2 C (0.66%)"
         ),
         values = c(
+            axa_pea     = "#000000",
             sg_liq_pea  = "#15803d",
             bourso_pea  = "#ea8c1e",
             am_ser_pea  = "#dc2626",
@@ -133,7 +137,7 @@ p_all <- plot_roll_diffs(
     df_2024, n_days = n_days, funds = all_funds, use_log = FALSE,
     bmark_type = "net", gg_params = gg_all
 ) + labs(
-    title = "364d (52w) rolling CAGR differences vs €STR capitalisé — 11 OPCVM Monétaires",
+    title = "364d (52w) rolling CAGR differences vs €STR capitalisé — 12 OPCVM Monétaires",
     subtitle = "Since Jan 2024 (0 bps = ECB €STR compounded ACT/360)"
 )
 ggsave(file.path(out_dir, "mm_all_364d_vs_estr.png"), p_all, width = 11.5, height = 6.5, dpi = 130)

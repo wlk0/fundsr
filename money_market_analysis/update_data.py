@@ -26,6 +26,7 @@ FUNDS = [
     ("am_govies_e",  "FR0011399633", "0P0000YA35.F", "Amundi Euro Liquid ST Govies E C", False),
     ("sg_liq_pea",   "FR0007010657", "0P00000PO5.F", "SG Liquidite PEA C", True),
     ("bourso_pea",   "FR001400XM43", "0P0001V4PR.F", "Bourso Liquidite PEA", True),
+    ("axa_pea",      "FR0000447039", "0P00000T0T.F", "AXA PEA Regularite C", True),
 ]
 
 
